@@ -1,5 +1,6 @@
 import type { DnsRecordType } from '../types/dns';
 import type { AuthorProfile } from './authors';
+import { GUIDE_POSTS } from './blogGuides';
 
 export interface BlogArticleSection {
   heading: string;
@@ -47,7 +48,7 @@ export const GONE_BLOG_SLUGS: readonly string[] = [
 
 export const GONE_BLOG_SLUG_SET = new Set<string>(GONE_BLOG_SLUGS);
 
-export const BLOG_POSTS: BlogPost[] = [
+const CORE_POSTS: BlogPost[] = [
   {
     slug: 'complete-guide-to-dns-propagation',
     title: 'The Complete Guide to DNS Propagation: TTL, Caching & Global Verification',
@@ -360,6 +361,9 @@ export const BLOG_POSTS: BlogPost[] = [
     ],
   },
 ];
+
+// Pillar guide stays first; the newest how-to guides follow it.
+export const BLOG_POSTS: BlogPost[] = [CORE_POSTS[0], ...GUIDE_POSTS, ...CORE_POSTS.slice(1)];
 
 export function getBlogPostBySlug(slug: string): BlogPost | undefined {
   return BLOG_POSTS.find((post) => post.slug === slug);
