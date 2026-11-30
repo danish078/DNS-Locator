@@ -524,43 +524,30 @@ export function getAllPrerenderRoutes(): string[] {
   ];
 }
 
-export function getSitemapEntries(origin = SITE_ORIGIN): Array<{
-  loc: string;
-  lastmod: string;
-  changefreq: 'weekly' | 'monthly';
-  priority: string;
-}> {
+// Sitemap: only canonical, indexable 200 URLs (no redirects, 404/410s or query URLs).
+// Google ignores <changefreq> and <priority>, so we only emit <loc> plus an
+// accurate <lastmod> (the date the page content actually changed).
+export function getSitemapEntries(origin = SITE_ORIGIN): Array<{ loc: string; lastmod: string }> {
   const cleanOrigin = origin.replace(/\/$/, '');
-  const defaultDate = '2026-11-23';
+  const siteUpdated = '2026-11-30';
+  const legalUpdated = '2026-11-23';
 
-  const entries: Array<{
-    loc: string;
-    lastmod: string;
-    changefreq: 'weekly' | 'monthly';
-    priority: string;
-  }> = [
-    { loc: `${cleanOrigin}/`, lastmod: defaultDate, changefreq: 'weekly', priority: '1.0' },
+  return [
+    { loc: `${cleanOrigin}/`, lastmod: siteUpdated },
     ...RECORD_TOOLS.map((tool) => ({
       loc: `${cleanOrigin}/${tool.slug}`,
       lastmod: tool.updatedAt,
-      changefreq: 'weekly' as const,
-      priority: '0.9',
     })),
-    { loc: `${cleanOrigin}/blog`, lastmod: defaultDate, changefreq: 'weekly', priority: '0.8' },
+    { loc: `${cleanOrigin}/blog`, lastmod: siteUpdated },
     ...BLOG_POSTS.map((post) => ({
       loc: `${cleanOrigin}/blog/${post.slug}`,
       lastmod: post.updatedAt,
-      changefreq: 'monthly' as const,
-      priority: post.isPillarGuide ? '0.9' : '0.8',
     })),
-    { loc: `${cleanOrigin}/news`, lastmod: defaultDate, changefreq: 'weekly', priority: '0.7' },
-    ...STATIC_LEGAL_ROUTES.map((r) => ({
+    { loc: `${cleanOrigin}/news`, lastmod: legalUpdated },
+    { loc: `${cleanOrigin}/about`, lastmod: siteUpdated },
+    ...STATIC_LEGAL_ROUTES.filter((r) => r !== 'about').map((r) => ({
       loc: `${cleanOrigin}/${r}`,
-      lastmod: defaultDate,
-      changefreq: 'monthly' as const,
-      priority: '0.6',
+      lastmod: legalUpdated,
     })),
   ];
-
-  return entries;
 }

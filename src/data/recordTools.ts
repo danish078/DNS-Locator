@@ -32,7 +32,7 @@ export const RECORD_TOOLS: RecordToolConfig[] = [
     lead: 'Check which 32-bit IPv4 addresses your domain resolves to across 18 worldwide DNS checkpoints in real time.',
     exampleDomain: 'www.dnslocator.online',
     authorId: 'site-owner',
-    updatedAt: '2026-11-22',
+    updatedAt: '2026-11-30',
     syntaxExample: 'www.dnslocator.online.   300   IN   A   104.21.48.12',
     whatItDoes: [
       'An A (Address) record maps a human-readable domain or subdomain directly to a 32-bit IPv4 address such as 93.184.216.34. Whenever a visitor enters your domain in a browser, the recursive resolver fetches the A record first unless the client prefers IPv6 (AAAA).',
@@ -71,7 +71,7 @@ export const RECORD_TOOLS: RecordToolConfig[] = [
     lead: 'Verify 128-bit IPv6 addresses across North America, Europe, Asia-Pacific, and mobile carrier networks.',
     exampleDomain: 'www.google.com',
     authorId: 'site-owner',
-    updatedAt: '2026-11-22',
+    updatedAt: '2026-11-30',
     syntaxExample: 'www.dnslocator.online.   300   IN   AAAA   2606:4700:3030::6815:300c',
     whatItDoes: [
       'The AAAA ("quad-A") record maps a domain name to a 128-bit IPv6 address—four times the address length of an IPv4 A record. Modern cellular networks and fiber ISPs prefer IPv6 via Happy Eyeballs whenever an AAAA record exists.',
@@ -106,7 +106,7 @@ export const RECORD_TOOLS: RecordToolConfig[] = [
     lead: 'Inspect Mail Exchanger hostnames, numeric priority ordering, and global DNS propagation for reliable email delivery.',
     exampleDomain: 'google.com',
     authorId: 'site-owner',
-    updatedAt: '2026-11-22',
+    updatedAt: '2026-11-30',
     syntaxExample: 'dnslocator.online.   3600   IN   MX   10 mail.dnslocator.online.',
     whatItDoes: [
       'MX (Mail Exchanger) records tell external mail transfer agents which servers accept inbound SMTP email for your domain. Each MX entry includes a numeric preference value and a canonical hostname (never a raw IP address).',
@@ -141,7 +141,7 @@ export const RECORD_TOOLS: RecordToolConfig[] = [
     lead: 'Verify SPF sender policies, site verification tokens, and email authentication TXT strings globally.',
     exampleDomain: 'dnslocator.online',
     authorId: 'site-owner',
-    updatedAt: '2026-11-22',
+    updatedAt: '2026-11-30',
     syntaxExample: 'dnslocator.online.   300   IN   TXT   "v=spf1 include:_spf.example.com -all"',
     whatItDoes: [
       'TXT records store machine-readable text metadata inside your DNS zone. Their two most critical uses are verifying domain ownership (Google Search Console, Bing Webmaster Tools, TLS challenges) and enforcing email authentication via SPF (Sender Policy Framework), DKIM, and DMARC.',
@@ -176,7 +176,7 @@ export const RECORD_TOOLS: RecordToolConfig[] = [
     lead: 'Trace canonical subdomain aliases across 18 worldwide resolvers and spot apex CNAME conflicts fast.',
     exampleDomain: 'www.github.com',
     authorId: 'site-owner',
-    updatedAt: '2026-11-22',
+    updatedAt: '2026-11-30',
     syntaxExample: 'www.example.com.   3600   IN   CNAME   edge.provider.net.',
     whatItDoes: [
       'A CNAME (Canonical Name) record aliases one subdomain hostname to another hostname. When a CDN or SaaS platform rotates edge IP addresses behind the scenes, your CNAME target automatically inherits those updates without manual DNS edits.',
@@ -211,7 +211,7 @@ export const RECORD_TOOLS: RecordToolConfig[] = [
     lead: 'Confirm which authoritative nameservers control your domain zone across global TLD caches and resolvers.',
     exampleDomain: 'dnslocator.online',
     authorId: 'site-owner',
-    updatedAt: '2026-11-22',
+    updatedAt: '2026-11-30',
     syntaxExample: 'dnslocator.online.   86400   IN   NS   ns1.dns-host.net.',
     whatItDoes: [
       'NS (Name Server) records delegate authority for your domain zone from the top-level registry (.com, .org, .online) to the specific authoritative DNS servers hosting your zone file.',
@@ -246,7 +246,7 @@ export const RECORD_TOOLS: RecordToolConfig[] = [
     lead: 'Verify Start of Authority metadata, serial synchronization across primary and secondary servers, and negative cache timers.',
     exampleDomain: 'dnslocator.online',
     authorId: 'site-owner',
-    updatedAt: '2026-11-22',
+    updatedAt: '2026-11-30',
     syntaxExample: 'ns1.example.net. hostmaster.example.net. 2026112201 7200 900 1209600 300',
     whatItDoes: [
       'Every valid DNS zone must contain one SOA (Start of Authority) record at the zone apex. It stores seven critical fields: Primary Master Nameserver (MNAME), Administrator Email (RNAME), Zone Serial Number, Refresh, Retry, Expire, and Minimum/Negative Cache TTL.',
@@ -280,7 +280,7 @@ export const RECORD_TOOLS: RecordToolConfig[] = [
     lead: 'Verify which Certificate Authorities are authorized to issue SSL/TLS certificates for your domain and subdomains.',
     exampleDomain: 'google.com',
     authorId: 'site-owner',
-    updatedAt: '2026-11-22',
+    updatedAt: '2026-11-30',
     syntaxExample: 'dnslocator.online.   3600   IN   CAA   0 issue "letsencrypt.org"',
     whatItDoes: [
       'A CAA (Certification Authority Authorization) record explicitly lists which public Certificate Authorities—such as Let’s Encrypt, DigiCert, Google Trust Services, or Sectigo—are permitted to issue TLS certificates for your domain.',
@@ -310,7 +310,7 @@ export const RECORD_TOOLS: RecordToolConfig[] = [
     lead: 'Enter an IPv4 address or .in-addr.arpa hostname to verify reverse DNS hostname alignment across 18 checkpoints.',
     exampleDomain: '1.1.1.1',
     authorId: 'site-owner',
-    updatedAt: '2026-11-22',
+    updatedAt: '2026-11-30',
     syntaxExample: '1.1.1.1.in-addr.arpa.   3600   IN   PTR   one.one.one.one.',
     whatItDoes: [
       'A PTR (Pointer) record performs Reverse DNS (rDNS), translating an IPv4 or IPv6 address back into a canonical hostname under the special `.in-addr.arpa` or `.ip6.arpa` namespaces.',
