@@ -20,6 +20,7 @@
 - [IP Address Lookup & Hosting Audits](https://dnslocator.online/blog/ip-address-lookup-and-ip-number-search-guide): Tracing A/AAAA records and ASN routing.
 - [Troubleshooting Local ISP Cache Lag](https://dnslocator.online/blog/what-is-my-isp-number-troubleshooting-local-dns-cache): Isolating broadband resolver overrides and SOA negative caching.
 - [DNS vs. Network Routing Delays](https://dnslocator.online/blog/using-tracert-and-dns-check-to-diagnose-routing-delays): Combining multi-region DNS checks with traceroute and port checks.
+- [How to Fix DNS_PROBE_FINISHED_NXDOMAIN](https://dnslocator.online/blog/fix-dns-probe-finished-nxdomain): Tell whether the error is your device or the domain, then fix it.
 - [How to Flush DNS Cache](https://dnslocator.online/blog/how-to-flush-dns-cache): Commands for Windows, macOS, Linux, Chrome, Edge, Firefox, Android and iPhone.
 - [SPF Record Syntax Explained](https://dnslocator.online/blog/spf-record-syntax-explained): Every SPF mechanism, provider examples, and the 10-lookup limit.
 - [How to Set Up DMARC](https://dnslocator.online/blog/how-to-set-up-dmarc): Staged rollout from p=none to p=reject with example records.

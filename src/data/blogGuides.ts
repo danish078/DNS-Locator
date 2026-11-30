@@ -7,6 +7,92 @@ import type { BlogPost } from './blogs';
 
 export const GUIDE_POSTS: BlogPost[] = [
   {
+    slug: 'fix-dns-probe-finished-nxdomain',
+    title: 'How to Fix DNS_PROBE_FINISHED_NXDOMAIN in Chrome',
+    metaDescription:
+      'DNS_PROBE_FINISHED_NXDOMAIN means the domain name did not resolve. Find out whether the problem is your device or the domain, and fix it on Windows, Mac, Android and your DNS settings.',
+    excerpt:
+      'What Chrome’s DNS_PROBE_FINISHED_NXDOMAIN error actually means, a quick test to see whether it is your device or the website, and the fixes for each case.',
+    category: 'Troubleshooting',
+    authorId: 'site-owner',
+    publishedAt: '2026-11-30',
+    updatedAt: '2026-11-30',
+    readTimeMinutes: 7,
+    shareImage: '/images/dns-resolution-diagram.jpg',
+    shareImageAlt: 'A browser asking a resolver for a domain and receiving a does-not-exist answer',
+    keywords: [
+      'dns_probe_finished_nxdomain',
+      'nxdomain error',
+      'this site can’t be reached server ip address could not be found',
+      'fix nxdomain chrome',
+    ],
+    suggestedDomain: 'www.dnslocator.online',
+    suggestedRecordType: 'A',
+    relatedRecordSlugs: ['a-record-lookup', 'ns-lookup', 'soa-lookup', 'cname-lookup'],
+    sections: [
+      {
+        heading: 'What the error means',
+        paragraphs: [
+          'NXDOMAIN is the DNS response code for “non-existent domain”. Chrome shows DNS_PROBE_FINISHED_NXDOMAIN, usually under “This site can’t be reached” and “server IP address could not be found”, when the resolver your device uses replied that the name you typed does not exist.',
+          'That reply can be correct (a typo, an expired domain, a subdomain nobody created) or it can come from something between you and the internet that is answering wrongly: a stale cache, a VPN, a filtering DNS service, or a broken resolver. The first job is to find out which.',
+        ],
+      },
+      {
+        heading: 'Test: is it you or the domain?',
+        paragraphs: [
+          'Look the domain up on DNS Locator. It asks resolvers in 18 locations for the domain’s A record at the same moment.',
+        ],
+        bullets: [
+          'If resolvers around the world return an IP address, the domain is fine and the problem is on your side. Skip to the device fixes below.',
+          'If every region returns no answer or NXDOMAIN, the domain itself is not resolving. Skip to the section for site owners.',
+          'If some regions answer and others do not, a recent change is still propagating, or a nameserver is misconfigured. Check the NS and SOA records.',
+        ],
+        tip: 'Also try the site on your phone using mobile data, with Wi-Fi turned off. If it loads there, the problem is your network or computer, not the website.',
+      },
+      {
+        heading: 'Fixes when the problem is on your device',
+        paragraphs: [
+          'Work through these in order and reload the page after each one; most people are done after the second or third step.',
+        ],
+        bullets: [
+          'Check the spelling of the address, including the ending (.com, .co, .online). An NXDOMAIN for a typo is the correct answer.',
+          'Clear Chrome’s DNS cache: open chrome://net-internals/#dns, click Clear host cache, then flush socket pools at chrome://net-internals/#sockets.',
+          'Flush your computer’s DNS cache: ipconfig /flushdns on Windows (Command Prompt as administrator), or sudo dscacheutil -flushcache; sudo killall -HUP mDNSResponder on a Mac.',
+          'Turn off any VPN, proxy or DNS-filtering app for a moment. Ad blockers that work at the DNS level, parental controls and some security suites answer NXDOMAIN on purpose for domains they block.',
+          'Switch to a public resolver. On Windows, go to Settings > Network & internet > your connection > DNS server assignment > Edit, choose Manual, and enter 1.1.1.1 and 8.8.8.8. On a Mac, use System Settings > Network > your connection > Details > DNS.',
+          'Check your hosts file for a line that mentions the domain: C:\\Windows\\System32\\drivers\\etc\\hosts on Windows, /etc/hosts on Mac and Linux.',
+          'Restart the router. Many routers cache DNS answers, including bad ones.',
+          'On Windows, if nothing else works, reset the network stack in an administrator Command Prompt with netsh winsock reset and netsh int ip reset, then restart.',
+        ],
+      },
+      {
+        heading: 'On Android and iPhone',
+        paragraphs: [
+          'Toggle airplane mode to drop the cached answers. If the error remains, check Private DNS on Android (Settings > Network & internet > Private DNS); a mistyped hostname there makes every lookup fail. On iPhone, look for an installed DNS or VPN profile under Settings > General > VPN & Device Management.',
+        ],
+      },
+      {
+        heading: 'If you own the domain',
+        paragraphs: [
+          'When DNS Locator shows NXDOMAIN from every region, resolvers are telling the truth: the name has no records they can find. The cause is almost always one of the following.',
+        ],
+        bullets: [
+          'The domain registration has expired. Registries remove an expired domain’s nameservers, so every lookup fails. Check the expiry date at your registrar and renew.',
+          'The nameservers at the registrar do not match the DNS provider where your records live. This happens after moving DNS to Cloudflare or a new host without updating the registrar. Compare the NS lookup result with the nameservers your DNS provider asks you to use.',
+          'The record you need does not exist. The root domain may have an A record while www does not, or the other way round. Add the missing A or CNAME record.',
+          'The subdomain was created very recently, and resolvers cached a “does not exist” answer from before. They keep it for the negative-caching time in your SOA record (its last field), often 5 minutes to an hour.',
+          'DNSSEC is broken after a nameserver change. That usually shows as SERVFAIL rather than NXDOMAIN, but it is worth checking that the DS record at your registrar matches your current DNS provider.',
+        ],
+      },
+      {
+        heading: 'How to confirm it is fixed',
+        paragraphs: [
+          'Run the lookup again on DNS Locator after each change. Once every region returns your server’s IP address, any remaining NXDOMAIN on one computer is a local cache, and clearing Chrome’s host cache and the system cache will clear it. From a terminal, nslookup example.com 1.1.1.1 or dig example.com @8.8.8.8 shows what a public resolver returns, without your local cache in the way.',
+        ],
+      },
+    ],
+  },
+  {
     slug: 'how-to-flush-dns-cache',
     title: 'How to Flush DNS Cache on Windows, Mac, Linux, Chrome, Android and iPhone',
     metaDescription:
