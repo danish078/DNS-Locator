@@ -109,7 +109,8 @@ export function initGoogleAdSense(): boolean {
   const clientId = getAdSenseClientId();
   if (!clientId) return false;
 
-  if (!window.__dnsLocatorAdsenseLoaded) {
+  const alreadyInHead = document.querySelector('script[src*="pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"]');
+  if (!window.__dnsLocatorAdsenseLoaded && !alreadyInHead) {
     window.__dnsLocatorAdsenseLoaded = true;
     const script = document.createElement('script');
     script.async = true;

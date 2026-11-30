@@ -10,6 +10,7 @@ import {
   X,
 } from 'lucide-react';
 import { getAuthorById } from '../data/authors';
+import { getRecordToolFaqs } from '../data/recordToolFaqs';
 import { RECORD_TOOLS, getRecordToolBySlug, type RecordToolConfig } from '../data/recordTools';
 import type { DnsRecordType } from '../types/dns';
 
@@ -283,6 +284,23 @@ export default function RecordToolPage({
           </div>
         </div>
 
+        {/* Answer-first FAQ (mirrored in FAQPage JSON-LD) */}
+        {getRecordToolFaqs(tool.slug).length > 0 && (
+          <section aria-labelledby="tool-faq-heading" className="space-y-3 pt-4 border-t border-slate-100 dark:border-slate-800">
+            <h2 id="tool-faq-heading" className="text-lg font-semibold text-slate-900 dark:text-slate-100">
+              {tool.recordType} Record FAQ
+            </h2>
+            <div className="space-y-3">
+              {getRecordToolFaqs(tool.slug).map((item) => (
+                <div key={item.q} className="rounded-lg border border-slate-200/80 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/50 p-3.5">
+                  <h3 className="font-semibold text-sm text-slate-900 dark:text-slate-100">{item.q}</h3>
+                  <p className="text-slate-600 dark:text-slate-300 mt-1 text-xs sm:text-sm leading-relaxed">{item.a}</p>
+                </div>
+              ))}
+            </div>
+          </section>
+        )}
+
         {/* Visual Aid & Pillar Guide Link */}
         <div className="grid grid-cols-1 md:grid-cols-12 gap-5 items-center pt-4 border-t border-slate-100 dark:border-slate-800">
           <figure className="md:col-span-6">
@@ -346,7 +364,7 @@ export default function RecordToolPage({
                     }}
                     className="text-sky-700 dark:text-sky-400 hover:underline font-medium"
                   >
-                    Meet our engineering team →
+                    About DNS Locator →
                   </a>
                 </p>
               </div>

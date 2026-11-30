@@ -1700,7 +1700,7 @@ async function startServer() {
       res.setHeader('X-Frame-Options', 'SAMEORIGIN');
       res.setHeader(
         'Content-Security-Policy',
-        "default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://pagead2.googlesyndication.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self' https://cloudflare-dns.com https://dns.google https://get.geojs.io https://www.google-analytics.com https://region1.google-analytics.com; worker-src 'self' blob:; frame-ancestors 'self'; base-uri 'self'; form-action 'self'"
+        "default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://*.googlesyndication.com https://*.doubleclick.net https://*.google.com https://*.googleadservices.com https://*.adtrafficquality.google https://fundingchoicesmessages.google.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self' https://cloudflare-dns.com https://dns.google https://get.geojs.io https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://*.googlesyndication.com https://*.doubleclick.net https://*.google.com https://*.googleadservices.com https://*.adtrafficquality.google https://fundingchoicesmessages.google.com; frame-src https://*.googlesyndication.com https://*.doubleclick.net https://*.google.com https://*.googleadservices.com https://*.adtrafficquality.google https://fundingchoicesmessages.google.com; worker-src 'self' blob:; frame-ancestors 'self'; base-uri 'self'; form-action 'self'"
       );
     }
   };
@@ -1873,7 +1873,7 @@ self.addEventListener('activate', (event) => {
       const routeHtmlPath =
         parsed.cleanPath === '/'
           ? path.join(distDir, 'index.html')
-          : path.join(distDir, parsed.cleanPath.slice(1), 'index.html');
+          : path.join(distDir, `${parsed.cleanPath.slice(1)}.html`);
       const targetHtml = fs.existsSync(routeHtmlPath)
         ? routeHtmlPath
         : path.join(distDir, 'index.html');

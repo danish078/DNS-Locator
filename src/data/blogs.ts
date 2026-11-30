@@ -56,7 +56,7 @@ export const BLOG_POSTS: BlogPost[] = [
     excerpt:
       'Our definitive engineering guide explaining why DNS changes take time to converge worldwide, how recursive TTL caching actually works, and how to ship zero-downtime migrations.',
     category: 'DNS Propagation',
-    authorId: 'tariq-mahmood',
+    authorId: 'site-owner',
     publishedAt: '2026-11-20',
     updatedAt: '2026-11-23',
     readTimeMinutes: 9,
@@ -134,7 +134,7 @@ export const BLOG_POSTS: BlogPost[] = [
     excerpt:
       'Learn how to run a live global DNS check across 18 regional checkpoints with DNS Locator to confirm A, AAAA, MX, and TXT propagation without ISP cache lag.',
     category: 'DNS Propagation',
-    authorId: 'tariq-mahmood',
+    authorId: 'site-owner',
     publishedAt: '2026-11-18',
     updatedAt: '2026-11-22',
     readTimeMinutes: 6,
@@ -181,7 +181,7 @@ export const BLOG_POSTS: BlogPost[] = [
     excerpt:
       'Connect DNS Locator A and AAAA zone responses with ASN verification, GeoDNS checks, and PTR reverse DNS audits to validate your hosting origins.',
     category: 'IP & Routing Diagnostics',
-    authorId: 'tariq-mahmood',
+    authorId: 'site-owner',
     publishedAt: '2026-11-16',
     updatedAt: '2026-11-22',
     readTimeMinutes: 7,
@@ -228,7 +228,7 @@ export const BLOG_POSTS: BlogPost[] = [
     excerpt:
       'Discover how carrier ASNs, broadband resolver overrides, and OS-level caches cause stale views after DNS updates—and how to isolate them fast.',
     category: 'IP & Routing Diagnostics',
-    authorId: 'hannah-lindqvist',
+    authorId: 'site-owner',
     publishedAt: '2026-11-14',
     updatedAt: '2026-11-22',
     readTimeMinutes: 5,
@@ -273,7 +273,7 @@ export const BLOG_POSTS: BlogPost[] = [
     excerpt:
       'A practical troubleshooting workflow pairing multi-region DNS resolution checks with traceroute hop analysis and firewall port verification.',
     category: 'Network Diagnostics',
-    authorId: 'tariq-mahmood',
+    authorId: 'site-owner',
     publishedAt: '2026-11-12',
     updatedAt: '2026-11-22',
     readTimeMinutes: 6,
@@ -319,7 +319,7 @@ export const BLOG_POSTS: BlogPost[] = [
     excerpt:
       'Protect outbound deliverability and domain trust using authenticated DNS records—from MX routing and SPF flattening to DMARC enforcement, CAA pinning, and DNSSEC.',
     category: 'DNS Security',
-    authorId: 'hannah-lindqvist',
+    authorId: 'site-owner',
     publishedAt: '2026-11-09',
     updatedAt: '2026-11-23',
     readTimeMinutes: 8,

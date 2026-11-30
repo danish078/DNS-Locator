@@ -145,7 +145,7 @@ export default function LegalPages({
                   id="team-heading"
                   className="text-lg sm:text-xl font-bold text-slate-900 dark:text-slate-100"
                 >
-                  Engineering Team &amp; Editorial Authors
+                  Who Writes &amp; Reviews DNS Locator
                 </h2>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   {Object.values(AUTHORS).map((member) => (

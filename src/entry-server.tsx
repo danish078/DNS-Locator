@@ -40,7 +40,8 @@ export function renderHeadTags(seo: PageSeoMeta): string {
     `    <title>${escapeHtmlText(seo.title)}</title>`,
     `    <meta name="description" content="${escapeHtmlAttr(seo.description)}" />`,
     `    <meta name="robots" content="${escapeHtmlAttr(seo.robots)}" />`,
-    `    <link rel="canonical" href="${escapeHtmlAttr(seo.canonicalUrl)}" />`,
+    // Error pages (404/410) are noindex; a canonical there sends a conflicting signal.
+    seo.httpStatus === 200 ? `    <link rel="canonical" href="${escapeHtmlAttr(seo.canonicalUrl)}" />` : '',
     `    <meta property="og:type" content="${escapeHtmlAttr(seo.ogType)}" />`,
     `    <meta property="og:site_name" content="DNS Locator" />`,
     `    <meta property="og:url" content="${escapeHtmlAttr(seo.canonicalUrl)}" />`,
@@ -58,7 +59,9 @@ export function renderHeadTags(seo: PageSeoMeta): string {
     `    <meta name="twitter:image" content="${escapeHtmlAttr(seo.ogImage)}" />`,
     `    <meta name="twitter:image:alt" content="${escapeHtmlAttr(seo.ogImageAlt)}" />`,
     ldBlocks,
-  ].join('\n');
+  ]
+    .filter(Boolean)
+    .join('\n');
 }
 
 export function renderRoute(

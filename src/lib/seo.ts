@@ -1,4 +1,5 @@
 import { ORGANIZATION_INFO, SITE_ORIGIN, getAuthorById } from '../data/authors.ts';
+import { getRecordToolFaqs } from '../data/recordToolFaqs.ts';
 import { BLOG_POSTS, getBlogPostBySlug, isGoneBlogSlug, type BlogPost } from '../data/blogs.ts';
 import { RECORD_TOOLS, getRecordToolBySlug, type RecordToolConfig } from '../data/recordTools.ts';
 import type { LegalPageRoute } from '../components/LegalPages.tsx';
@@ -149,7 +150,7 @@ export const HOMEPAGE_FAQ_ITEMS = [
   },
   {
     q: 'Is DNS Locator affiliated with ICANN or any domain registrar?',
-    a: 'No. DNS Locator is an independent public DNS diagnostic utility operated by its engineering team. It displays publicly available DNS records queried in parallel through public DNS over HTTPS (DoH) and regional checkpoints.',
+    a: 'No. DNS Locator is an independent public DNS diagnostic utility run by its founder. It displays publicly available DNS records queried in parallel through public DNS over HTTPS (DoH) and regional checkpoints.',
   },
 ] as const;
 
@@ -329,6 +330,19 @@ export function getPageSeoMeta(
             priceCurrency: 'USD',
           },
         },
+        ...(getRecordToolFaqs(tool.slug).length
+          ? [
+              {
+                '@context': 'https://schema.org',
+                '@type': 'FAQPage',
+                mainEntity: getRecordToolFaqs(tool.slug).map((item) => ({
+                  '@type': 'Question',
+                  name: item.q,
+                  acceptedAnswer: { '@type': 'Answer', text: item.a },
+                })),
+              },
+            ]
+          : []),
       ],
     };
   }
@@ -362,7 +376,7 @@ export function getPageSeoMeta(
     return {
       title: 'DNS Engineering Blog & Propagation Guides – DNS Locator',
       description:
-        'In-depth DNS propagation guides, IP routing diagnostics, traceroute tutorials, and email authentication articles written by DNS Locator engineers.',
+        'In-depth DNS propagation guides, IP routing diagnostics, traceroute tutorials, and email authentication articles written by the DNS Locator founder.',
       canonicalUrl,
       ogType: 'website',
       ogImage: `${SITE_ORIGIN}/images/blog-propagation-guide.jpg`,
@@ -418,13 +432,13 @@ export function getPageSeoMeta(
   ) {
     const metaMap: Record<LegalPageRoute, { title: string; desc: string; label: string }> = {
       about: {
-        title: 'About DNS Locator – Team, Architecture & Resolver Methodology',
-        desc: 'Meet the network engineers behind DNS Locator and learn how we query 18 global public DNS over HTTPS checkpoints cleanly and accurately.',
+        title: 'About DNS Locator – Who Builds It & How Lookups Work',
+        desc: 'Learn who builds DNS Locator and how we query 18 global public DNS over HTTPS checkpoints cleanly and accurately.',
         label: 'About',
       },
       contact: {
         title: 'Contact – DNS Locator',
-        desc: 'Contact the DNS Locator engineering team for technical support, regional checkpoint requests, or GDPR inquiries.',
+        desc: 'Contact DNS Locator for technical support, regional checkpoint requests, or GDPR inquiries.',
         label: 'Contact',
       },
       privacy: {

@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import { getAdSenseClientId } from '../lib/tracking';
 
 interface AdSlotWrapperProps {
@@ -33,15 +34,40 @@ const SLOT_CONFIG: Record<
   },
 };
 
+const SLOT_IDS: Record<AdSlotWrapperProps['placement'], string | undefined> = {
+  top: import.meta.env.VITE_ADSENSE_SLOT_TOP as string | undefined,
+  sidebar: import.meta.env.VITE_ADSENSE_SLOT_SIDEBAR as string | undefined,
+  bottom: import.meta.env.VITE_ADSENSE_SLOT_BOTTOM as string | undefined,
+};
+
+declare global {
+  interface Window {
+    adsbygoogle?: unknown[];
+  }
+}
+
 /**
- * AdSense layout wrapper.
- * Collapses cleanly when VITE_ADSENSE_CLIENT_ID is unset,
- * and reserves exact fixed heights when AdSense is enabled to prevent Cumulative Layout Shift (CLS).
+ * AdSense display unit.
+ * Renders nothing unless both the publisher ID and a numeric ad unit ID for this
+ * placement are configured. Without unit IDs, the site relies on AdSense Auto ads
+ * (enabled by the <head> snippet), so no empty reserved boxes are shown to visitors
+ * or to AdSense reviewers.
  */
 export default function AdSlotWrapper({ placement, className = '' }: AdSlotWrapperProps) {
   const adsenseClient = getAdSenseClientId();
+  const slotId = SLOT_IDS[placement]?.trim();
+  const hasUnit = Boolean(adsenseClient && slotId && /^\d{6,}$/.test(slotId));
 
-  if (!adsenseClient) {
+  useEffect(() => {
+    if (!hasUnit) return;
+    try {
+      (window.adsbygoogle = window.adsbygoogle || []).push({});
+    } catch {
+      // Ad blockers or a not-yet-loaded script; AdSense retries on its own.
+    }
+  }, [hasUnit]);
+
+  if (!hasUnit) {
     return null;
   }
 
@@ -51,10 +77,18 @@ export default function AdSlotWrapper({ placement, className = '' }: AdSlotWrapp
     <aside
       aria-label={cfg.ariaLabel}
       data-ad-placement={placement}
-      data-ad-client={adsenseClient}
       className={`${cfg.outerClass} ${className}`.trim()}
     >
-      <div className={cfg.innerClass} />
+      <div className={cfg.innerClass}>
+        <ins
+          className="adsbygoogle"
+          style={{ display: 'block', width: '100%', height: '100%' }}
+          data-ad-client={adsenseClient ?? undefined}
+          data-ad-slot={slotId}
+          data-ad-format={placement === 'sidebar' ? 'auto' : 'horizontal'}
+          data-full-width-responsive="true"
+        />
+      </div>
     </aside>
   );
 }

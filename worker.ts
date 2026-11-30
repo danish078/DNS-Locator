@@ -1050,7 +1050,7 @@ async function getWorkerLiveNews(forceRefresh = false): Promise<{
 }
 
 const WORKER_CSP =
-  "default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://pagead2.googlesyndication.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self' https://cloudflare-dns.com https://dns.google https://get.geojs.io https://www.google-analytics.com https://region1.google-analytics.com; worker-src 'self' blob:; frame-ancestors 'self'; base-uri 'self'; form-action 'self'";
+  "default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://*.googlesyndication.com https://*.doubleclick.net https://*.google.com https://*.googleadservices.com https://*.adtrafficquality.google https://fundingchoicesmessages.google.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self' https://cloudflare-dns.com https://dns.google https://get.geojs.io https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://*.googlesyndication.com https://*.doubleclick.net https://*.google.com https://*.googleadservices.com https://*.adtrafficquality.google https://fundingchoicesmessages.google.com; frame-src https://*.googlesyndication.com https://*.doubleclick.net https://*.google.com https://*.googleadservices.com https://*.adtrafficquality.google https://fundingchoicesmessages.google.com; worker-src 'self' blob:; frame-ancestors 'self'; base-uri 'self'; form-action 'self'";
 
 function withSecurityHeaders(
   response: Response,
@@ -1105,6 +1105,13 @@ export default {
       '127.0.0.1';
 
     if (url.pathname === '/robots.txt') {
+      // Serve the built public/robots.txt (crawler rules, AI bot allowances);
+      // fall back to a minimal file if the asset is missing.
+      const robotsAsset = await env.ASSETS.fetch(request);
+      if (robotsAsset.ok) {
+        const body = (await robotsAsset.text()).replace(/https:\/\/dnslocator\.online/g, origin);
+        return new Response(body, { headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
+      }
       return new Response(
         [
           'User-agent: *',

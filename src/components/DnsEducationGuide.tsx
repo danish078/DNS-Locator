@@ -319,13 +319,13 @@ export default function DnsEducationGuide({ onNavigatePath }: DnsEducationGuideP
       <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 sm:p-8 space-y-5">
         <div className="space-y-2 max-w-3xl">
           <p className="text-xs font-semibold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
-            DNS Locator Observed Telemetry Benchmarks
+            Typical DNS Propagation Timings
           </p>
           <h3 className="text-xl font-bold text-slate-900 dark:text-slate-100">
             How Long Does DNS Propagation Take by Resolver Tier and Record Change Type?
           </h3>
           <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-            Based on diagnostic queries aggregated across DNS Locator’s 18 worldwide checkpoints, public Anycast resolvers converge substantially faster than broadband carrier caches when records carry a 300-second pre-migration TTL. Parent registry nameserver swaps remain the longest bottleneck because TLD operators enforce multi-hour delegation leases.
+            These are typical ranges, not live measurements. Public Anycast resolvers converge substantially faster than broadband carrier caches when records carry a 300-second pre-migration TTL. Parent registry nameserver swaps remain the longest bottleneck because TLD operators enforce multi-hour delegation leases.
           </p>
         </div>
 
@@ -478,10 +478,10 @@ export default function DnsEducationGuide({ onNavigatePath }: DnsEducationGuideP
           </div>
           <div className="space-y-1.5 text-xs sm:text-sm">
             <div className="font-bold text-slate-900 dark:text-slate-100">
-              Authored &amp; Technically Reviewed by {AUTHORS['tariq-mahmood'].name} &amp; {AUTHORS['hannah-lindqvist'].name}
+              Written &amp; Technically Reviewed by {AUTHORS['site-owner'].name}
             </div>
             <p className="text-slate-600 dark:text-slate-300 max-w-3xl leading-relaxed">
-              {AUTHORS['tariq-mahmood'].bio} {AUTHORS['hannah-lindqvist'].bio}
+              {AUTHORS['site-owner'].bio}
             </p>
           </div>
         </div>

@@ -31,7 +31,7 @@ export const RECORD_TOOLS: RecordToolConfig[] = [
     h1: 'A Record Lookup & Global IPv4 Propagation Checker',
     lead: 'Check which 32-bit IPv4 addresses your domain resolves to across 18 worldwide DNS checkpoints in real time.',
     exampleDomain: 'www.dnslocator.online',
-    authorId: 'tariq-mahmood',
+    authorId: 'site-owner',
     updatedAt: '2026-11-22',
     syntaxExample: 'www.dnslocator.online.   300   IN   A   104.21.48.12',
     whatItDoes: [
@@ -70,7 +70,7 @@ export const RECORD_TOOLS: RecordToolConfig[] = [
       'Perform a free AAAA record lookup across 18 global regions. Validate 128-bit IPv6 connectivity, dual-stack parity, and TTL propagation.',
     lead: 'Verify 128-bit IPv6 addresses across North America, Europe, Asia-Pacific, and mobile carrier networks.',
     exampleDomain: 'www.google.com',
-    authorId: 'hannah-lindqvist',
+    authorId: 'site-owner',
     updatedAt: '2026-11-22',
     syntaxExample: 'www.dnslocator.online.   300   IN   AAAA   2606:4700:3030::6815:300c',
     whatItDoes: [
@@ -105,7 +105,7 @@ export const RECORD_TOOLS: RecordToolConfig[] = [
     h1: 'MX Record Lookup & Mail Server Priority Checker',
     lead: 'Inspect Mail Exchanger hostnames, numeric priority ordering, and global DNS propagation for reliable email delivery.',
     exampleDomain: 'google.com',
-    authorId: 'hannah-lindqvist',
+    authorId: 'site-owner',
     updatedAt: '2026-11-22',
     syntaxExample: 'dnslocator.online.   3600   IN   MX   10 mail.dnslocator.online.',
     whatItDoes: [
@@ -140,7 +140,7 @@ export const RECORD_TOOLS: RecordToolConfig[] = [
     h1: 'TXT Record & SPF Policy Checker',
     lead: 'Verify SPF sender policies, site verification tokens, and email authentication TXT strings globally.',
     exampleDomain: 'dnslocator.online',
-    authorId: 'hannah-lindqvist',
+    authorId: 'site-owner',
     updatedAt: '2026-11-22',
     syntaxExample: 'dnslocator.online.   300   IN   TXT   "v=spf1 include:_spf.example.com -all"',
     whatItDoes: [
@@ -175,7 +175,7 @@ export const RECORD_TOOLS: RecordToolConfig[] = [
     h1: 'CNAME Record Lookup & Alias Verification Tool',
     lead: 'Trace canonical subdomain aliases across 18 worldwide resolvers and spot apex CNAME conflicts fast.',
     exampleDomain: 'www.github.com',
-    authorId: 'tariq-mahmood',
+    authorId: 'site-owner',
     updatedAt: '2026-11-22',
     syntaxExample: 'www.example.com.   3600   IN   CNAME   edge.provider.net.',
     whatItDoes: [
@@ -210,7 +210,7 @@ export const RECORD_TOOLS: RecordToolConfig[] = [
     h1: 'NS Record Lookup & Nameserver Delegation Checker',
     lead: 'Confirm which authoritative nameservers control your domain zone across global TLD caches and resolvers.',
     exampleDomain: 'dnslocator.online',
-    authorId: 'tariq-mahmood',
+    authorId: 'site-owner',
     updatedAt: '2026-11-22',
     syntaxExample: 'dnslocator.online.   86400   IN   NS   ns1.dns-host.net.',
     whatItDoes: [
@@ -245,7 +245,7 @@ export const RECORD_TOOLS: RecordToolConfig[] = [
     h1: 'SOA Record Lookup & Zone Serial Inspector',
     lead: 'Verify Start of Authority metadata, serial synchronization across primary and secondary servers, and negative cache timers.',
     exampleDomain: 'dnslocator.online',
-    authorId: 'tariq-mahmood',
+    authorId: 'site-owner',
     updatedAt: '2026-11-22',
     syntaxExample: 'ns1.example.net. hostmaster.example.net. 2026112201 7200 900 1209600 300',
     whatItDoes: [
@@ -279,7 +279,7 @@ export const RECORD_TOOLS: RecordToolConfig[] = [
     h1: 'CAA Record Lookup & Certificate Authority Policy Checker',
     lead: 'Verify which Certificate Authorities are authorized to issue SSL/TLS certificates for your domain and subdomains.',
     exampleDomain: 'google.com',
-    authorId: 'hannah-lindqvist',
+    authorId: 'site-owner',
     updatedAt: '2026-11-22',
     syntaxExample: 'dnslocator.online.   3600   IN   CAA   0 issue "letsencrypt.org"',
     whatItDoes: [
@@ -309,7 +309,7 @@ export const RECORD_TOOLS: RecordToolConfig[] = [
     h1: 'PTR Record Lookup & Reverse DNS (rDNS) Checker',
     lead: 'Enter an IPv4 address or .in-addr.arpa hostname to verify reverse DNS hostname alignment across 18 checkpoints.',
     exampleDomain: '1.1.1.1',
-    authorId: 'hannah-lindqvist',
+    authorId: 'site-owner',
     updatedAt: '2026-11-22',
     syntaxExample: '1.1.1.1.in-addr.arpa.   3600   IN   PTR   one.one.one.one.',
     whatItDoes: [

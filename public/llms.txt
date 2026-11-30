@@ -22,9 +22,15 @@
 - [DNS vs. Network Routing Delays](https://dnslocator.online/blog/using-tracert-and-dns-check-to-diagnose-routing-delays): Combining multi-region DNS checks with traceroute and port checks.
 - [MX, SPF, DMARC, CAA & DNSSEC Security Guide](https://dnslocator.online/blog/mx-spf-dmarc-and-dnssec-email-security-guide): Email deliverability and domain cryptographic hardening.
 
-## Original Telemetry & Methodology
+## Methodology
 - Queries 18 public resolvers spanning North America, South America, Europe, Asia-Pacific, Oceania, and Africa via DoH JSON, Google ECS JSON, and RFC 8484 wireformat.
 - Typical public DoH Anycast checkpoints (1.1.1.1, Google 8.8.8.8) observe updated low-TTL records within 1–5 minutes; regional carrier ISPs often lag 15–120 minutes depending on local cache overrides; registrar NS delegation updates propagate across TLD registries over 24–48 hours.
+
+## Quick Answers
+- How long does DNS propagation take? Record changes at the same DNS host usually show up on major public resolvers within 5 minutes to 4 hours, depending on the old record's TTL. Nameserver (NS) changes at the registrar can take 24 to 48 hours.
+- How do I check DNS propagation? Enter the domain at https://dnslocator.online/ and pick a record type. DNS Locator queries 18 resolvers worldwide and shows which ones return the new value.
+- Why do regions show different IPs? CDNs use GeoDNS or Anycast to send visitors to nearby servers, or some resolvers still hold a cached answer until the TTL expires.
+- How do I check MX, SPF or DMARC records? Use https://dnslocator.online/mx-lookup for mail servers and https://dnslocator.online/txt-spf-checker for SPF and DMARC TXT records.
 
 ## Company & Policies
 - [About DNS Locator](https://dnslocator.online/about)

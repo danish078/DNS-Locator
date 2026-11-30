@@ -110,7 +110,7 @@ export default function BlogSection({
             DNS Propagation &amp; Network Engineering Guides
           </h1>
           <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
-            In-depth field manuals written by the DNS Locator engineering team covering global DNS propagation, TTL strategy, IP/ASN diagnostics, traceroute troubleshooting, and email/TLS security.
+            In-depth field manuals written and reviewed by the DNS Locator founder covering global DNS propagation, TTL strategy, IP/ASN diagnostics, traceroute troubleshooting, and email/TLS security.
           </p>
         </div>
 

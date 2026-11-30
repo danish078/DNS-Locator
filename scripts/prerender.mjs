@@ -37,8 +37,13 @@ function injectPrerenderedPage(template, renderedHtml, headTags) {
 
 function writeRouteHtml(routePath, htmlContent) {
   const normalized = routePath === '/' ? '' : routePath.replace(/^\/+/, '').replace(/\/+$/, '');
+  // Write "/about" as "about.html" (not "about/index.html"). Cloudflare's default
+  // html_handling ("auto-trailing-slash") serves "about.html" at "/about" directly,
+  // but serves "about/index.html" only at "/about/" and 307-redirects "/about" there.
+  // Canonicals and the sitemap use the slash-less form, so directory output made every
+  // indexable URL a redirect ("Page with redirect" in Search Console).
   const outFile = normalized
-    ? path.join(DIST_DIR, normalized, 'index.html')
+    ? path.join(DIST_DIR, `${normalized}.html`)
     : path.join(DIST_DIR, 'index.html');
   fs.mkdirSync(path.dirname(outFile), { recursive: true });
   fs.writeFileSync(outFile, htmlContent, 'utf-8');
