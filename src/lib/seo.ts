@@ -1,4 +1,5 @@
 import { ORGANIZATION_INFO, SITE_ORIGIN, getAuthorById } from '../data/authors.ts';
+import { getRecordToolFaqs } from '../data/recordToolFaqs.ts';
 import { BLOG_POSTS, getBlogPostBySlug, isGoneBlogSlug, type BlogPost } from '../data/blogs.ts';
 import { RECORD_TOOLS, getRecordToolBySlug, type RecordToolConfig } from '../data/recordTools.ts';
 import type { LegalPageRoute } from '../components/LegalPages.tsx';
@@ -149,7 +150,7 @@ export const HOMEPAGE_FAQ_ITEMS = [
   },
   {
     q: 'Is DNS Locator affiliated with ICANN or any domain registrar?',
-    a: 'No. DNS Locator is an independent public DNS diagnostic utility operated by its engineering team. It displays publicly available DNS records queried in parallel through public DNS over HTTPS (DoH) and regional checkpoints.',
+    a: 'No. DNS Locator is an independent public DNS diagnostic utility run by its founder. It displays publicly available DNS records queried in parallel through public DNS over HTTPS (DoH) and regional checkpoints.',
   },
 ] as const;
 
@@ -329,6 +330,19 @@ export function getPageSeoMeta(
             priceCurrency: 'USD',
           },
         },
+        ...(getRecordToolFaqs(tool.slug).length
+          ? [
+              {
+                '@context': 'https://schema.org',
+                '@type': 'FAQPage',
+                mainEntity: getRecordToolFaqs(tool.slug).map((item) => ({
+                  '@type': 'Question',
+                  name: item.q,
+                  acceptedAnswer: { '@type': 'Answer', text: item.a },
+                })),
+              },
+            ]
+          : []),
       ],
     };
   }
@@ -362,7 +376,7 @@ export function getPageSeoMeta(
     return {
       title: 'DNS Engineering Blog & Propagation Guides – DNS Locator',
       description:
-        'In-depth DNS propagation guides, IP routing diagnostics, traceroute tutorials, and email authentication articles written by DNS Locator engineers.',
+        'In-depth DNS propagation guides, IP routing diagnostics, traceroute tutorials, and email authentication articles written by the DNS Locator founder.',
       canonicalUrl,
       ogType: 'website',
       ogImage: `${SITE_ORIGIN}/images/blog-propagation-guide.jpg`,
@@ -418,13 +432,13 @@ export function getPageSeoMeta(
   ) {
     const metaMap: Record<LegalPageRoute, { title: string; desc: string; label: string }> = {
       about: {
-        title: 'About DNS Locator – Team, Architecture & Resolver Methodology',
-        desc: 'Meet the network engineers behind DNS Locator and learn how we query 18 global public DNS over HTTPS checkpoints cleanly and accurately.',
+        title: 'About DNS Locator – Who Builds It & How Lookups Work',
+        desc: 'Learn who builds DNS Locator and how we query 18 global public DNS over HTTPS checkpoints cleanly and accurately.',
         label: 'About',
       },
       contact: {
         title: 'Contact – DNS Locator',
-        desc: 'Contact the DNS Locator engineering team for technical support, regional checkpoint requests, or GDPR inquiries.',
+        desc: 'Contact DNS Locator for technical support, regional checkpoint requests, or GDPR inquiries.',
         label: 'Contact',
       },
       privacy: {
@@ -510,43 +524,30 @@ export function getAllPrerenderRoutes(): string[] {
   ];
 }
 
-export function getSitemapEntries(origin = SITE_ORIGIN): Array<{
-  loc: string;
-  lastmod: string;
-  changefreq: 'weekly' | 'monthly';
-  priority: string;
-}> {
+// Sitemap: only canonical, indexable 200 URLs (no redirects, 404/410s or query URLs).
+// Google ignores <changefreq> and <priority>, so we only emit <loc> plus an
+// accurate <lastmod> (the date the page content actually changed).
+export function getSitemapEntries(origin = SITE_ORIGIN): Array<{ loc: string; lastmod: string }> {
   const cleanOrigin = origin.replace(/\/$/, '');
-  const defaultDate = '2026-11-23';
+  const siteUpdated = '2026-11-30';
+  const legalUpdated = '2026-11-23';
 
-  const entries: Array<{
-    loc: string;
-    lastmod: string;
-    changefreq: 'weekly' | 'monthly';
-    priority: string;
-  }> = [
-    { loc: `${cleanOrigin}/`, lastmod: defaultDate, changefreq: 'weekly', priority: '1.0' },
+  return [
+    { loc: `${cleanOrigin}/`, lastmod: siteUpdated },
     ...RECORD_TOOLS.map((tool) => ({
       loc: `${cleanOrigin}/${tool.slug}`,
       lastmod: tool.updatedAt,
-      changefreq: 'weekly' as const,
-      priority: '0.9',
     })),
-    { loc: `${cleanOrigin}/blog`, lastmod: defaultDate, changefreq: 'weekly', priority: '0.8' },
+    { loc: `${cleanOrigin}/blog`, lastmod: siteUpdated },
     ...BLOG_POSTS.map((post) => ({
       loc: `${cleanOrigin}/blog/${post.slug}`,
       lastmod: post.updatedAt,
-      changefreq: 'monthly' as const,
-      priority: post.isPillarGuide ? '0.9' : '0.8',
     })),
-    { loc: `${cleanOrigin}/news`, lastmod: defaultDate, changefreq: 'weekly', priority: '0.7' },
-    ...STATIC_LEGAL_ROUTES.map((r) => ({
+    { loc: `${cleanOrigin}/news`, lastmod: legalUpdated },
+    { loc: `${cleanOrigin}/about`, lastmod: siteUpdated },
+    ...STATIC_LEGAL_ROUTES.filter((r) => r !== 'about').map((r) => ({
       loc: `${cleanOrigin}/${r}`,
-      lastmod: defaultDate,
-      changefreq: 'monthly' as const,
-      priority: '0.6',
+      lastmod: legalUpdated,
     })),
   ];
-
-  return entries;
 }

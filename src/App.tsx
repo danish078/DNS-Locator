@@ -339,12 +339,17 @@ export default function App({ initialPath }: AppProps) {
     setOrCreateMeta('meta[name="twitter:image:alt"]', 'name', 'twitter:image:alt', seo.ogImageAlt);
 
     let canonical = document.head.querySelector('link[rel="canonical"]');
-    if (!canonical) {
-      canonical = document.createElement('link');
-      canonical.setAttribute('rel', 'canonical');
-      document.head.appendChild(canonical);
+    if (seo.httpStatus !== 200) {
+      // 404/410 pages are noindex and must not advertise a canonical URL.
+      canonical?.remove();
+    } else {
+      if (!canonical) {
+        canonical = document.createElement('link');
+        canonical.setAttribute('rel', 'canonical');
+        document.head.appendChild(canonical);
+      }
+      canonical.setAttribute('href', seo.canonicalUrl);
     }
-    canonical.setAttribute('href', seo.canonicalUrl);
 
     // Replace JSON-LD structured data blocks for active route
     const existingLd = document.head.querySelectorAll('script[type="application/ld+json"]');

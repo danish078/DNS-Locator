@@ -8,6 +8,9 @@
   // and prevent duplicate unindexed preview URLs in search engines.
   // Change to true if you want per-version preview URLs enabled.
   "preview_urls": false,
+  // Required by `wrangler preview`, which Workers Builds runs for non-production
+  // branches (PR previews). Empty is fine; assets and settings stay top-level.
+  "previews": {},
   "assets": {
     "directory": "./dist",
     "binding": "ASSETS",

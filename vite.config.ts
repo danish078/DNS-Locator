@@ -12,6 +12,15 @@ export default defineConfig(({mode}) => {
     env.GOOGLE_SITE_VERIFICATION ||
     ''
   ).trim();
+  // AdSense publisher ID (ca-pub-XXXXXXXXXXXXXXXX). Set ADSENSE_CLIENT_ID or
+  // VITE_ADSENSE_CLIENT_ID in the build environment, or fill in the default below.
+  const DEFAULT_ADSENSE_CLIENT_ID = 'ca-pub-5599335360607624';
+  const rawAdsenseId = (
+    env.VITE_ADSENSE_CLIENT_ID ||
+    env.ADSENSE_CLIENT_ID ||
+    DEFAULT_ADSENSE_CLIENT_ID
+  ).trim();
+  const adsenseClientId = /^ca-pub-\d{10,20}$/.test(rawAdsenseId) ? rawAdsenseId : '';
   const bingVerificationToken = (
     env.VITE_BING_SITE_VERIFICATION ||
     env.BING_SITE_VERIFICATION ||
@@ -31,6 +40,16 @@ export default defineConfig(({mode}) => {
           out = escapedBing
             ? out.replace(/%VITE_BING_SITE_VERIFICATION%/g, escapedBing)
             : out.replace(/\s*<meta name="msvalidate\.01" content="%VITE_BING_SITE_VERIFICATION%" \/>/g, '');
+          if (adsenseClientId) {
+            // Static <head> snippet so the AdSense crawler can verify the site
+            // without running the SPA, plus the account meta tag.
+            out = out.replace(
+              '</head>',
+              `    <meta name="google-adsense-account" content="${adsenseClientId}" />\n` +
+                `    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${adsenseClientId}" crossorigin="anonymous"></script>\n` +
+                '  </head>'
+            );
+          }
           return out;
         },
       },
@@ -161,9 +180,23 @@ export default defineConfig(({mode}) => {
               : rawRobots;
             fs.writeFileSync(distRobots, outputRobots, 'utf-8');
           }
+
+          // ads.txt (Authorized Digital Sellers) for AdSense. Without it AdSense
+          // shows an "Earnings at risk" warning and can limit ad serving.
+          if (fs.existsSync(distDir) && adsenseClientId) {
+            const publisherId = adsenseClientId.replace(/^ca-/, '');
+            fs.writeFileSync(
+              path.resolve(distDir, 'ads.txt'),
+              `google.com, ${publisherId}, DIRECT, f08c47fec0942fa0\n`,
+              'utf-8'
+            );
+          }
         },
       },
     ],
+    define: {
+      'import.meta.env.VITE_ADSENSE_CLIENT_ID': JSON.stringify(adsenseClientId),
+    },
     build: {
       rollupOptions: {
         output: {

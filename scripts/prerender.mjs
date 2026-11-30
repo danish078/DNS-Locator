@@ -37,8 +37,13 @@ function injectPrerenderedPage(template, renderedHtml, headTags) {
 
 function writeRouteHtml(routePath, htmlContent) {
   const normalized = routePath === '/' ? '' : routePath.replace(/^\/+/, '').replace(/\/+$/, '');
+  // Write "/about" as "about.html" (not "about/index.html"). Cloudflare's default
+  // html_handling ("auto-trailing-slash") serves "about.html" at "/about" directly,
+  // but serves "about/index.html" only at "/about/" and 307-redirects "/about" there.
+  // Canonicals and the sitemap use the slash-less form, so directory output made every
+  // indexable URL a redirect ("Page with redirect" in Search Console).
   const outFile = normalized
-    ? path.join(DIST_DIR, normalized, 'index.html')
+    ? path.join(DIST_DIR, `${normalized}.html`)
     : path.join(DIST_DIR, 'index.html');
   fs.mkdirSync(path.dirname(outFile), { recursive: true });
   fs.writeFileSync(outFile, htmlContent, 'utf-8');
@@ -87,7 +92,7 @@ async function main() {
   const urlXml = sitemapEntries
     .map(
       (entry) =>
-        `  <url>\n    <loc>${entry.loc}</loc>\n    <lastmod>${entry.lastmod}</lastmod>\n    <changefreq>${entry.changefreq}</changefreq>\n    <priority>${entry.priority}</priority>\n  </url>`
+        `  <url>\n    <loc>${entry.loc}</loc>\n    <lastmod>${entry.lastmod}</lastmod>\n  </url>`
     )
     .join('\n');
   const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urlXml}\n</urlset>\n`;
